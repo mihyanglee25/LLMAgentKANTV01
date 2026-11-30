@@ -1,0 +1,163 @@
+/* =========================================================
+   KANT 강의 시연 가이드 페이지 전용 스타일 (style.css 위에 덧붙임)
+   ========================================================= */
+.guide { max-width: 980px; }
+.guide h1 { font-size: 34px; }
+.guide h2 { font-size: 23px; margin-top: 40px; }
+.guide h3 { font-size: 18px; margin: 26px 0 10px; }
+.guide p, .guide li { font-size: 16px; line-height: 1.8; }
+.guide ul { padding-left: 22px; margin: 8px 0 14px; }
+.guide li { margin: 4px 0; }
+.guide strong { font-weight: 700; color: #1f1d35; }
+
+/* 안내 박스 (📌 / 📄) */
+.notice {
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 10px;
+}
+.notice.plain { background: transparent; padding-left: 8px; }
+.notice.gray { background: #f1f1ef; }
+.notice .icon { font-size: 22px; line-height: 1.3; flex: none; }
+.notice .body { flex: 1; }
+.notice .body > strong:first-child { display: block; margin-bottom: 4px; }
+.notice ul { margin: 4px 0 0; }
+
+/* 인용 */
+.guide blockquote {
+    margin: 18px 0;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid #37352f;
+    color: #37352f;
+}
+.guide blockquote p { margin: 0; }
+
+/* 표 */
+.table-wrap { overflow-x: auto; margin: 14px 0 20px; }
+.guide table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.guide th, .guide td {
+    border: 1px solid #e4e3ea;
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+.guide thead th { background: #f6f6f4; font-weight: 600; }
+.guide td.key { white-space: nowrap; width: 110px; }
+.guide td.ex { white-space: pre-line; }
+
+/* 코드 블록 */
+.guide pre {
+    margin: 14px 0 20px;
+    padding: 18px 20px;
+    background: #f1f1ef;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'D2Coding', 'Consolas', 'Menlo', monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #37352f;
+}
+.guide pre .k { color: #c9413b; }
+.guide pre .s { color: #3f8b3a; }
+.guide pre .p { color: #8a8780; }
+
+/* 학습 목표 카드 */
+.goal {
+    border: 1px solid #e6e5ee;
+    border-radius: 10px;
+    padding: 16px 22px 10px;
+    margin: 18px 0 8px;
+    background: #fff;
+}
+.goal h3 { margin: 0 0 6px; }
+
+/* 한계 3가지 */
+.limits p { margin: 0; }
+.limits p + p { margin-top: 2px; }
+
+.todo {
+    margin: 14px 0 6px;
+    color: #4a4863;
+}
+
+hr.sep { border: 0; border-top: 1px solid #ecebf2; margin: 34px 0 0; }
+
+@media (max-width: 900px) {
+    .guide h1 { font-size: 26px; }
+    .guide td.key { white-space: normal; width: auto; }
+}
+
+/* =========================================================
+   KANT 강의 시연 (KANT_LectureDemoV01.html) 추가 스타일
+   ========================================================= */
+.term-hero {
+    padding: 22px 24px;
+    margin: 14px 0 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--point-soft), #fff);
+    border: 1px solid var(--line);
+}
+.term-hero-title { font-size: 28px; font-weight: 800; color: var(--point-dark); letter-spacing: .04em; }
+.term-hero-title span { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.term-hero-sub { margin-top: 4px; font-size: 16px; color: var(--text); }
+.guide td.abbr { font-weight: 800; color: var(--point); text-align: center; width: 70px; }
+
+.term-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 18px;
+}
+.term-card {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--point);
+    border-radius: 10px;
+    padding: 14px 18px 10px;
+    background: #fff;
+}
+.term-name { font-size: 18px; font-weight: 700; color: var(--point-dark); margin-bottom: 6px; }
+.term-name span { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.guide .term-card p { margin: 0 0 6px; font-size: 15px; line-height: 1.7; }
+.guide .term-card p.term-sub { color: var(--muted); }
+.guide p.term-note { font-size: 14px; color: var(--muted); }
+
+/* Q&A */
+.qa { margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.qa-row { display: flex; gap: 12px; padding: 14px 18px; align-items: flex-start; }
+.qa-row.q { background: #f6f6f4; }
+.qa-row + .qa-row { border-top: 1px solid var(--line); }
+.qa-tag {
+    flex: none; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 14px; color: #fff; background: var(--muted);
+}
+.qa-row.a .qa-tag { background: var(--point); }
+.guide .qa-row p { margin: 0; }
+
+/* PART 2 교안 링크 */
+.link-group { border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; overflow: hidden; }
+.link-head { padding: 10px 16px; background: var(--point-soft); font-weight: 700; color: var(--point-dark); }
+.link-no {
+    display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px;
+    font-size: 12px; background: var(--point); color: #fff; vertical-align: 2px;
+}
+.link-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-top: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 15px;
+}
+.link-item::after { content: '›'; margin-left: auto; color: var(--muted); font-size: 18px; }
+.link-item:hover { background: #faf9ff; color: var(--point-dark); }
+.link-tag {
+    flex: none; min-width: 52px; text-align: center;
+    font-size: 12px; font-weight: 700; color: var(--point);
+    border: 1px solid var(--point); border-radius: 6px; padding: 1px 6px;
+}
+.guide .todo a { color: var(--point); }

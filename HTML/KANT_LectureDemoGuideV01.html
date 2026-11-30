@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>[KANT] 강의 시연 가이드 | Full-stack AX</title>
+    <link rel="preload" href="../Font/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/kant_guide.css">
+</head>
+<body>
+    <header class="topbar">
+        <button class="toc-btn" type="button" aria-label="목차 열기/닫기" aria-expanded="true">목차</button>
+        <a class="brand" href="../index.html">생성형 AI 기초 마스터 · LLM 이론 강의</a>
+        <span class="chapter-label">KANT 강의 시연 가이드 · Full-stack AX</span>
+    </header>
+    <aside class="sidebar">
+<nav class="menu-content" aria-label="강의 목차">
+<a class="overview" href="../index.html">전체 개요</a>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">01</span>생성형 AI와 LLM 이해하기</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session01_00.html">세션 개요 · 학습 목표</a>
+<a href="session01_01.html">01-01 생성형 AI, LLM 기본 이해</a>
+<a href="session01_02.html">01-02 LLM의 배경기술과 발전과정</a>
+<a href="session01_03.html">01-03 LLM의 한계</a>
+<a href="session01_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">02</span>LLM 최신 기술 동향</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session02_00.html">세션 개요 · 학습 목표</a>
+<a href="session02_01.html">02-01 LLM 기술 발전의 최근 흐름과 동향</a>
+<a href="session02_02.html">02-02 글로벌 AI 경쟁 구도와 시장 변화</a>
+<a href="session02_03.html">02-03 LLM의 미래 방향과 기술 과제</a>
+<a href="session02_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">03</span>LLM 핵심 용어와 개념</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session03_00.html">세션 개요 · 학습 목표</a>
+<a href="session03_01.html">03-01 토큰(Token)과 토큰화</a>
+<a href="session03_02.html">03-02 임베딩(Embedding)과 의미 공간</a>
+<a href="session03_03.html">03-03 컨텍스트 윈도우(Context Window)</a>
+<a href="session03_04.html">03-04 LLM 출력 제어 파라미터</a>
+<a href="session03_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">04</span>프롬프트 엔지니어링 이론</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session04_00.html">세션 개요 · 학습 목표</a>
+<a href="session04_01.html">04-01 프롬프트 엔지니어링</a>
+<a href="session04_02.html">04-02 효과적인 프롬프트 설계: Few-Shot 및 CoT 등</a>
+<a href="session04_03.html">04-03 프롬프트 엔지니어링 고급 기법 (I): 예시 및 사고 기반 기법</a>
+<a href="session04_04.html">04-04 프롬프트 엔지니어링 고급 기술 (II): 최적화 및 전문 기법</a>
+<a href="session04_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">05</span>LLM의 한계를 보완하는 RAG</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session05_00.html">세션 개요 · 학습 목표</a>
+<a href="session05_01.html">05-01 LLM의 한계와 극복 방안: RAG의 등장 배경</a>
+<a href="session05_02.html">05-02 RAG 구현 핵심 개념</a>
+<a href="session05_03.html">05-03 RAG 시스템 구현 단계별 워크플로우</a>
+<a href="session05_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">06</span>RAG 성능 이해와 개선</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session06_00.html">세션 개요 · 학습 목표</a>
+<a href="session06_01.html">06-01 RAG의 정확도 평가</a>
+<a href="session06_02.html">06-02 RAG 성능 향상 방법</a>
+<a href="session06_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">07</span>파인튜닝(Fine-tuning)</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session07_00.html">세션 개요 · 학습 목표</a>
+<a href="session07_01.html">07-01 파인튜닝(Fine-tuning)의 기본 개념</a>
+<a href="session07_02.html">07-02 경량 튜닝 소개 - PEFT</a>
+<a href="session07_03.html">07-03 경량 튜닝 소개 - LoRA</a>
+<a href="session07_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">08</span>LLM 에이전트(Agent)</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session08_00.html">세션 개요 · 학습 목표</a>
+<a href="session08_01.html">08-01 Agent란?</a>
+<a href="session08_02.html">08-02 Agent의 유형</a>
+<a href="session08_03.html">08-03 Agent 활용 사례</a>
+<a href="session08_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">09</span>MCP와 A2A 이론 이해하기</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="session09_00.html">세션 개요 · 학습 목표</a>
+<a href="session09_01.html">09-01 MCP 개념과 필요성</a>
+<a href="session09_02.html">09-02 MCP의 작동 원리</a>
+<a href="session09_03.html">09-03 A2A 최신 이론과 특징</a>
+<a href="session09_04.html">09-04 MCP와 A2A 비교</a>
+<a href="session09_99.html">퀴즈 · 학습 정리</a>
+</div></div>
+<div class="nav-group open">
+<button class="nav-main active" type="button" aria-expanded="true"><span><span class="num">KANT</span>강의 시연 가이드</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a class="active" href="KANT_LectureDemoGuideV01.html#kant-notice">강의 시연 진행 안내</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-prep">1. 교안 준비 방법</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-submit">2. 교안 제출 안내</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-equip">3. 현장 장비 안내</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-overview">강의 개요</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-core">강의 핵심 내용</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-part1">PART 1. AI 리터러시 &amp; 프롬프트 엔지니어링</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-part2">PART 2. RAG</a>
+<a href="KANT_LectureDemoGuideV01.html#kant-part3">PART 3. LLMOps</a>
+</div></div>
+<div class="nav-group">
+<button class="nav-main" type="button" aria-expanded="false"><span><span class="num">DEMO</span>KANT 강의 시연</span><span class="arrow" aria-hidden="true">›</span></button>
+<div class="submenu">
+<a href="KANT_LectureDemoV01.html#kant-overview">강의 개요</a>
+<a href="KANT_LectureDemoV01.html#kant-core">강의 핵심 내용</a>
+<a href="KANT_LectureDemoV01.html#kant-part0">PART 0. 개략 용어 설명</a>
+<a href="KANT_LectureDemoV01.html#kant-part1">PART 1. AI 리터러시 &amp; 프롬프트 엔지니어링</a>
+<a href="KANT_LectureDemoV01.html#kant-part2">PART 2. RAG</a>
+<a href="KANT_LectureDemoV01.html#kant-part3">PART 3. LLMOps</a>
+</div></div>
+</nav>
+    </aside>
+    <main class="content">
+        <article class="article">
+<div class="guide">
+<div class="eyebrow">LECTURE DEMO GUIDE</div>
+<h1>[KANT] 강의 시연 가이드 | Full-stack AX</h1>
+
+<div class="notice plain" id="kant-notice">
+    <span class="icon" aria-hidden="true">📌</span>
+    <div class="body">
+        <strong>강의 시연 진행 안내</strong>
+        <ul>
+            <li><strong>강의 시연: 15분</strong></li>
+            <li><strong>이후 절차: 질의응답 15분 및 인터뷰 20분</strong></li>
+            <li>인터뷰 당일 완성한 교안을 화면 공유하며 실제 수강생에게 강의하듯 진행해 주세요.</li>
+        </ul>
+    </div>
+</div>
+
+<h2 id="kant-prep">1. 교안 준비 방법</h2>
+<ul>
+    <li><strong>Part 1</strong>은 팀스파르타에서 완성한 교안입니다. 해당 내용을 참고하여 시연을 준비해 주세요.</li>
+    <li><strong>Part 2·3</strong>은 제시된 학습 목표를 바탕으로 강의 내용을 직접 구성해 주세요.</li>
+    <li>모든 파트를 다룰 필요는 없습니다. <strong>Part 2만 진행하거나, Part 3만 진행하거나, 모든 파트를 연결하여 진행</strong>하는 등 시연 시간에 맞춰 자유롭게 구성하실 수 있습니다.</li>
+    <li>제공된 교안 내용을 재구성하거나 추가 자료를 활용해 보완하셔도 괜찮습니다.</li>
+    <li>교안은 <strong>노션, PPT 등 편한 형식</strong>으로 준비해 주세요.</li>
+</ul>
+
+<h2 id="kant-submit">2. 교안 제출 안내</h2>
+<div class="notice gray">
+    <span class="icon" aria-hidden="true">📄</span>
+    <div class="body">
+        <strong>제출 기한: 인터뷰 하루 전</strong>
+        제출 방법은 <strong>인터뷰 전날 별도 메일</strong>로 안내드릴 예정입니다.
+    </div>
+</div>
+
+<h2 id="kant-equip">3. 현장 장비 안내</h2>
+<ul>
+    <li>노트북, 포인터, 마이크 등 강의 시연에 필요한 장비는 현장에 준비되어 있습니다.</li>
+    <li>개인 장비를 사용하셔도 괜찮습니다.</li>
+</ul>
+
+<hr class="sep">
+<h2 id="kant-overview">강의 개요</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>항목</th><th>내용</th></tr></thead>
+    <tbody>
+        <tr><td class="key">주제</td><td>AI 리터러시 &amp; 프롬프트 엔지니어링 / RAG / LLMOps</td></tr>
+        <tr><td class="key">목표</td><td>Fullstack AX Agent Engineer가 AI 서비스를 설계 · 구현 · 운영할 때 필요한 핵심 기술 축을 이해한다.</td></tr>
+        <tr><td class="key">대상</td><td>IT·AI 전공자와 비전공자가 함께 참여하며, 관련 배경지식과 학습 수준에 차이가 있는 수강생 구성</td></tr>
+        <tr><td class="key">구성</td><td>개념 설명 + 시연</td></tr>
+        <tr><td class="key">분량 (시간)</td><td>15분</td></tr>
+    </tbody>
+</table>
+</div>
+
+<blockquote><p>아래는 팀스파르타에서 준비한 강의 시연 교안입니다. 제공된 교안을 참고하여 본인의 경험과 노하우를 바탕으로 강의 내용을 자유롭게 구성해 주세요. 인터뷰 당일에는 실제 수강생에게 강의하듯 시연을 진행해 주시면 됩니다.</p></blockquote>
+
+<h2 id="kant-core">강의 핵심 내용</h2>
+<p>이번 강의에서는 Fullstack AX Agent Engineer의 핵심을 다음 3개의 축으로 나누어 살펴보겠습니다.</p>
+<ul>
+    <li>AI 리터러시 &amp; 프롬프트 엔지니어링: 모델을 이해하고 올바르게 지시하는 방식</li>
+    <li>RAG: 신뢰할 수 있는 외부 정보를 연결하는 방식</li>
+    <li>LLMOps: 구축한 AI 서비스를 안정적으로 운영·관리하는 방식</li>
+</ul>
+<pre>AI 리터러시 &amp; 프롬프트 엔지니어링
+└─ 모델을 이해하고 올바르게 요청하는 출발점
+                    ↓
+                   RAG
+└─ 모델이 외부 지식을 참고하도록 만드는 구조
+                    ↓
+                  LLMOps
+└─ 배포·지표·평가·롤백으로 AI 서비스를 안정적으로 운영하는 체계</pre>
+
+<hr class="sep">
+<h2 id="kant-part1">PART 1. AI 리터러시 &amp; 프롬프트 엔지니어링</h2>
+<div class="goal">
+    <h3>[학습 목표]</h3>
+    <ul>
+        <li>LLM의 기본 동작 원리와 한계(환각·컷오프·편향)를 설명할 수 있다</li>
+        <li>프롬프팅 패턴(Zero-shot / Few-shot / CoT)의 차이와 적용 상황을 구분할 수 있다</li>
+        <li>구조화 출력의 필요성과 활용 방식을 이해할 수 있다</li>
+    </ul>
+</div>
+
+<h3 id="kant-1-1">1-1. LLM의 기본 이해</h3>
+<ul>
+    <li>LLM은 다음 토큰을 예측하는 방식으로 동작</li>
+    <li>입력된 프롬프트의 맥락에 따라 응답 품질이 달라짐</li>
+    <li>대표적인 한계 3가지</li>
+</ul>
+<div class="limits">
+    <p><strong>① 환각(Hallucination)</strong></p>
+    <p>그럴듯하지만 틀린 정보를 자신감 있게 생성</p>
+    <p><strong>② 지식 컷오프(Cutoff)</strong></p>
+    <p>학습 이후 발생한 사건을 알 수 없음</p>
+    <p><strong>③ 편향(Bias)</strong></p>
+    <p>학습 데이터의 편향이 출력에 그대로 반영</p>
+</div>
+
+<h3 id="kant-1-2">1-2. 프롬프팅 패턴 비교</h3>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>패턴</th><th>설명</th><th>적합한 상황</th><th>예시</th></tr></thead>
+    <tbody>
+        <tr><td class="key">Zero-shot</td><td>예시 없이 지시만으로 수행</td><td>단순·범용 태스크</td><td class="ex">"다음 뉴스를 3줄로 요약해줘."</td></tr>
+        <tr><td class="key">Few-shot</td><td>2~5개 입출력 예시 제공</td><td>형식·도메인 특화 태스크</td><td class="ex">"아래 예시처럼 뉴스를 요약해줘. 예시 입력: ... 예시 출력: ..."</td></tr>
+        <tr><td class="key">CoT</td><td>단계적 추론 과정 유도</td><td>논리 추론, 다단계 판단</td><td class="ex">"뉴스를 요약하기 전에
+1) 핵심 주체가 누구인지
+2) 어떤 사건이 발생했는지
+3) 결과가 무엇인지
+단계적으로 분석한 뒤 3줄 요약을 작성해줘."</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3 id="kant-1-3">1-3. 시스템 프롬프트 구조</h3>
+<pre>[System]
+당신은 기술 문서를 요약하는 어시스턴트입니다.
+항상 핵심 개념, 활용 예시, 주의사항을 구분해서 설명하세요.
+
+[User]
+RAG가 무엇인지 3문장으로 설명해줘.</pre>
+
+<h3 id="kant-1-4">1-4. 구조화 출력 예시 (JSON Schema)</h3>
+<pre><span class="p">{</span>
+  <span class="k">"topic"</span>: <span class="s">"RAG"</span>,
+  <span class="k">"summary"</span>: <span class="s">"외부 문서를 검색해 LLM 답변 품질을 높이는 구조"</span>,
+  <span class="k">"use_case"</span>: [<span class="s">"사내 문서 검색"</span>, <span class="s">"정책 Q&amp;A"</span>],
+  <span class="k">"risk"</span>: <span class="s">"검색 품질이 낮으면 잘못된 답변 가능"</span>
+<span class="p">}</span></pre>
+
+<h3 id="kant-1-5">1-5. 핵심 포인트</h3>
+<ul>
+    <li>Zero-shot → Few-shot → CoT 순으로 복잡한 태스크에 단계적으로 적용</li>
+    <li>구조화 출력은 파싱 실패 시 리트라이/폴백 로직과 반드시 함께 설계</li>
+    <li>프롬프트도 코드처럼 버전 관리(PromptOps)가 필요하다</li>
+</ul>
+
+<hr class="sep">
+<h2 id="kant-part2">PART 2. RAG</h2>
+<div class="goal">
+    <h3>[학습 목표]</h3>
+    <ul>
+        <li>RAG가 필요한 이유를 설명할 수 있다</li>
+        <li>기본적인 RAG 파이프라인을 이해할 수 있다</li>
+        <li>검색 품질을 높이기 위한 핵심 요소를 설명할 수 있다</li>
+    </ul>
+</div>
+<p class="todo">학습 목표를 바탕으로 강의 내용을 직접 구성해 주세요.</p>
+
+<hr class="sep">
+<h2 id="kant-part3">PART 3. LLMOps</h2>
+<div class="goal">
+    <h3>[학습 목표]</h3>
+    <ul>
+        <li>LLM 서비스를 운영할 때 추적해야 할 핵심 지표를 설명할 수 있다</li>
+        <li>프롬프트 버전 관리와 안전한 배포 전략(카나리/롤백)을 이해할 수 있다</li>
+        <li>자동 평가(Evals) 파이프라인의 구조를 설명할 수 있다</li>
+    </ul>
+</div>
+<p class="todo">학습 목표를 바탕으로 강의 내용을 직접 구성해 주세요.</p>
+
+<nav class="pager" aria-label="이전/다음">
+    <a class="prev" href="session09_99.html"><small>← 이전</small>Session09 · 퀴즈 · 학습 정리</a>
+    <a class="next" href="../index.html"><small>처음으로 →</small>전체 개요</a>
+</nav>
+</div>
+
+        </article>
+    </main>
+    <script src="../JavaScript/app.js"></script>
+</body>
+</html>
