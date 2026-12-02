@@ -119,6 +119,7 @@
 <a class="active" href="KANT_LectureDemoV01.html#kant-overview">강의 개요</a>
 <a href="KANT_LectureDemoV01.html#kant-core">강의 핵심 내용</a>
 <a href="KANT_LectureDemoV01.html#kant-part0">PART 0. 개략 용어 설명</a>
+<a href="KANT_LectureDemoV01.html#kant-part0-flow01">PART 0. 흐름 파악01</a>
 <a href="KANT_LectureDemoV01.html#kant-part1">PART 1. AI 리터러시 &amp; 프롬프트 엔지니어링</a>
 <a href="KANT_LectureDemoV01.html#kant-part2">PART 2. RAG</a>
 <a href="KANT_LectureDemoV01.html#kant-part3">PART 3. LLMOps</a>
@@ -288,6 +289,163 @@ CD 단계 ─ 평가를 통과한 버전이 카나리 배포로 단계적으로 
         <tr><td class="key">03. HITL (Human-in-the-Loop)</td><td>사람이 승인하거나 응답했을 때</td><td>담당자가 '승인'을 누르면 메일 발송 단계 진행</td></tr>
     </tbody>
 </table>
+</div>
+
+<h3 id="kant-0-6">06. MCP (Model Context Protocol)</h3>
+<p>AI 애플리케이션이 <strong>외부 도구와 데이터에 연결하는 공통 규약</strong>입니다. 예를 들어 AI 에이전트가 사내 문서를 검색하거나, GitHub 이슈를 조회하는 기능을 연결할 때 사용합니다.</p>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>구성 요소</th><th>역할</th></tr></thead>
+    <tbody>
+        <tr><td class="key">Host</td><td>사용자와 대화하고 연결을 관리하는 AI 애플리케이션입니다.</td></tr>
+        <tr><td class="key">Client</td><td>Host 안에서 MCP 서버에 연결해 요청과 응답을 주고받습니다.</td></tr>
+        <tr><td class="key">Server</td><td>문서 검색이나 이슈 조회처럼 AI가 사용할 수 있는 도구와 데이터를 제공합니다.</td></tr>
+    </tbody>
+</table>
+</div>
+<p><strong>예시 흐름</strong></p>
+<pre>사용자 ─ "이 프로젝트의 미해결 이슈를 요약해 주세요"
+                    ↓
+AI 앱 (Host · Client) ─ MCP를 통해 GitHub 이슈 조회 도구 호출
+                    ↓
+MCP Server ─ 이슈 목록 반환
+                    ↓
+LLM ─ 반환된 목록을 해석해 요약 답변 작성</pre>
+<div class="notice gray">
+    <span class="icon" aria-hidden="true">💡</span>
+    <div class="body">
+        <strong>역할 구분</strong>
+        <b>MCP</b>는 도구를 연결하고 호출하는 방식을 정하고, <b>LLM</b>은 조회 결과를 해석해 답변을 작성합니다.
+    </div>
+</div>
+
+<h3 id="kant-0-7">07. 디지털 월세</h3>
+<p>AI 도구, 업무 소프트웨어, 클라우드 저장공간처럼 <strong>계속 쓰는 동안 매달 나가는 구독료</strong>를 뜻합니다. 문서 준비와 개발에 주로 사용하는 도구 종류는 다음과 같습니다.</p>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>분야</th><th>대표 구독 서비스</th><th>주로 쓰는 일</th></tr></thead>
+    <tbody>
+        <tr><td class="key">생성형 AI</td><td>ChatGPT Plus, Claude Pro, Google AI Pro</td><td>자료 조사, 문서 작성, 코드 설명</td></tr>
+        <tr><td class="key">AI 발표자료 제작</td><td>Genspark Plus</td><td>강의 슬라이드와 보고서 초안 제작</td></tr>
+        <tr><td class="key">AI 코딩</td><td>GitHub Copilot Pro</td><td>VS Code에서 코드 완성, 설명, 수정</td></tr>
+        <tr><td class="key">문서·협업</td><td>Microsoft 365 Personal, Notion 유료 플랜</td><td>교안 작성, 강의 일정과 프로젝트 관리</td></tr>
+        <tr><td class="key">디자인</td><td>Canva Pro</td><td>강의 자료, 썸네일, 홍보 이미지 제작</td></tr>
+        <tr><td class="key">클라우드 저장공간</td><td>Google One, iCloud+</td><td>파일 백업과 기기 간 동기화</td></tr>
+        <tr><td class="key">영상·음악</td><td>Netflix, YouTube Premium, Spotify Premium</td><td>영상 시청과 음악 감상</td></tr>
+        <tr><td class="key">RAG 실습</td><td>OpenAI API</td><td>문서와 질문을 검색용 벡터로 변환하고, 검색된 문서 내용을 바탕으로 답변을 생성합니다.</td></tr>
+        <tr><td class="key">파인튜닝</td><td>RunPod GPU</td><td>클라우드 GPU를 빌려 기존 AI 모델을 실습 데이터로 추가 학습합니다. 예를 들어 LoRA로 모델이 원하는 답변 형식을 따르도록 학습시킵니다.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<!-- ===================== PART 0. 흐름 파악01 ===================== -->
+<hr class="sep">
+<h2 id="kant-part0-flow01">PART 0. 흐름 파악01</h2>
+
+<h3 id="kant-flow-1">01. AI 리터러시 · 프롬프트 엔지니어링 · RAG · LLMOps</h3>
+<div class="term-grid">
+    <div class="term-card">
+        <div class="term-name">AI 리터러시 <span>AI Literacy</span></div>
+        <p>AI의 원리, 가능성과 한계(환각, 편향 등)를 이해하고 결과를 비판적으로 검증하며 윤리적·효과적으로 활용하는 기본 역량.</p>
+    </div>
+    <div class="term-card">
+        <div class="term-name">프롬프트 엔지니어링 <span>Prompt Engineering</span></div>
+        <p>원하는 결과를 얻도록 LLM에 주는 지시문을 설계·최적화하는 기법.</p>
+        <p class="term-sub">역할 부여, 예시 제공(Few-shot), 단계적 사고 유도 등이 있다.</p>
+    </div>
+    <div class="term-card">
+        <div class="term-name">RAG <span>Retrieval-Augmented Generation</span></div>
+        <p>외부 문서를 검색해 관련 내용을 프롬프트에 함께 넣어 답변을 생성하는 방식.</p>
+        <p class="term-sub">최신·사내 지식을 반영하고 환각을 줄인다.</p>
+    </div>
+    <div class="term-card">
+        <div class="term-name">LLMOps <span>LLM Operations</span></div>
+        <p>LLM 애플리케이션의 개발·평가·배포·모니터링·개선을 자동화하고 체계적으로 운영하는 방법론.</p>
+        <p class="term-sub">프롬프트·모델 버전 관리와 품질 평가를 포함한다.</p>
+    </div>
+</div>
+
+<h3 id="kant-flow-2">02. 유기적인 관계</h3>
+<p>네 개념은 <strong>"이해 → 활용 → 확장 → 운영"</strong>으로 이어지는 단계이자, 아래 단계가 위 단계의 토대가 되는 구조입니다.</p>
+<pre>AI 리터러시          ─ 이해 : AI가 무엇을 잘하고 못하는지 안다
+        ↓
+프롬프트 엔지니어링  ─ 활용 : 모든 활용의 기본 단위
+        ↓
+RAG                  ─ 확장 : 검색으로 지식을 주입해 서비스 수준으로
+        ↓
+LLMOps               ─ 운영 : 버전 관리 · 평가 · 모니터링 · 개선
+        ↺  실패 사례와 데이터가 다시 프롬프트·RAG 개선으로</pre>
+<ol>
+    <li><strong>AI 리터러시가 출발점</strong>: AI가 무엇을 잘하고 못하는지 알아야 좋은 프롬프트를 쓰고, RAG가 왜 필요한지, 운영에서 무엇을 평가할지 판단할 수 있습니다.</li>
+    <li><strong>프롬프트 엔지니어링은 모든 활용의 기본 단위</strong>: 개인 업무에서 바로 쓰는 기술이며, RAG에서도 검색 결과를 어떻게 넣고 지시할지 결국 프롬프트로 설계합니다.</li>
+    <li><strong>RAG는 프롬프트의 한계를 보완</strong>: 프롬프트만으로는 모델이 모르는 최신·사내 지식을 다룰 수 없으므로, 검색으로 지식을 주입해 서비스 수준으로 확장합니다.</li>
+    <li><strong>LLMOps는 위 모든 것을 지속 가능하게 운영</strong>: 프롬프트와 RAG 구성을 버전 관리하고, 평가로 품질을 확인하며, 모니터링 결과를 다시 개선에 반영합니다.</li>
+</ol>
+<div class="notice plain">
+    <span class="icon" aria-hidden="true">🔄</span>
+    <div class="body">
+        <strong>선순환 구조</strong>
+        LLMOps에서 나온 실패 사례와 데이터가 프롬프트·RAG 개선으로 돌아가고, 그 경험이 조직의 AI 리터러시를 높입니다.
+    </div>
+</div>
+<div class="notice gray">
+    <span class="icon" aria-hidden="true">💡</span>
+    <div class="body">
+        <strong>한 줄 요약</strong>
+        AI 리터러시로 <b>올바르게 이해하고</b>, 프롬프트로 <b>잘 시키고</b>, RAG로 <b>잘 알게 하고</b>, LLMOps로 <b>꾸준히 잘 돌아가게</b> 만드는 관계입니다.
+    </div>
+</div>
+
+<h3 id="kant-flow-3">03. GIGO란</h3>
+<div class="term-hero">
+    <div class="term-hero-title">GIGO <span>(Garbage In, Garbage Out)</span></div>
+    <div class="term-hero-sub">"쓰레기를 넣으면 쓰레기가 나온다" · 컴퓨터 과학의 오래된 원칙</div>
+</div>
+<p>입력이 부정확하거나 질이 낮으면, 시스템이 아무리 뛰어나도 결과도 나쁘다는 뜻입니다.</p>
+
+<h3 id="kant-flow-4">04. GIGO와 프롬프트 엔지니어링 비교</h3>
+<p>프롬프트 엔지니어링은 <strong>GIGO 원칙을 LLM 시대에 맞게 실천하는 방법</strong>이라고 볼 수 있습니다. 프롬프트가 곧 입력(In)이므로, 프롬프트의 질이 답변의 질을 좌우합니다.</p>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>구분</th><th>GIGO</th><th>프롬프트 엔지니어링</th></tr></thead>
+    <tbody>
+        <tr><td class="key">성격</td><td>원칙·경고</td><td>실천 기법</td></tr>
+        <tr><td class="key">초점</td><td>나쁜 입력은 나쁜 결과를 낳는다</td><td>좋은 입력을 어떻게 설계할까</td></tr>
+        <tr><td class="key">방향</td><td>문제를 지적함</td><td>해결책을 제시함</td></tr>
+        <tr><td class="key">대상</td><td>데이터, 코드, 시스템 전반</td><td>LLM에 주는 지시문</td></tr>
+    </tbody>
+</table>
+</div>
+
+<p><strong>예시</strong></p>
+<div class="qa">
+    <div class="qa-row q"><span class="qa-tag">✗</span><p><strong>Garbage In</strong>: "마케팅 글 써줘"<br>→ 대상, 목적, 분량이 없어 뻔하고 쓸모없는 글이 나옴</p></div>
+    <div class="qa-row a"><span class="qa-tag">✓</span><p><strong>Good In</strong>: "20대 직장인 대상, 신규 단백질 음료 출시를 알리는 인스타그램 문구 3개. 친근한 말투, 각 50자 이내, 해시태그 포함"<br>→ 바로 쓸 수 있는 결과가 나옴</p></div>
+</div>
+
+<h3 id="kant-flow-5">05. 차이점: LLM에서의 GIGO는 조금 다르다</h3>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>구분</th><th>특징</th></tr></thead>
+    <tbody>
+        <tr><td class="key">전통적 GIGO</td><td>입력이 나쁘면 결과도 확실히 나쁩니다(결정적).</td></tr>
+        <tr><td class="key">LLM의 GIGO</td><td>입력이 모호해도 그럴듯한 답이 나옵니다. 그래서 <strong>쓰레기가 쓰레기처럼 보이지 않는다</strong>는 점이 더 위험합니다. 결과를 검증하는 AI 리터러시가 함께 필요한 이유입니다.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3 id="kant-flow-6">06. 확장: RAG·파인튜닝에도 같은 원칙</h3>
+<p>GIGO는 프롬프트뿐 아니라 다음에도 그대로 적용됩니다. 문서가 오래되었거나 학습 데이터가 부정확하면 결과도 나빠집니다.</p>
+<ul>
+    <li><strong>RAG</strong>: 검색 문서의 품질</li>
+    <li><strong>파인튜닝</strong>: 학습 데이터의 품질</li>
+</ul>
+<div class="notice gray">
+    <span class="icon" aria-hidden="true">💡</span>
+    <div class="body">
+        <strong>한 줄 요약</strong>
+        GIGO가 "나쁜 입력은 나쁜 결과"라는 <b>문제 정의</b>라면, 프롬프트 엔지니어링은 "좋은 입력을 설계해 좋은 결과를 얻는" <b>해결 방법</b>입니다.
+    </div>
 </div>
 
 <!-- ===================== PART 1 ===================== -->
